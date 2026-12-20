@@ -17,7 +17,7 @@ This document describes how to create a new release of the Apple Mail MCP Server
 3. **Add Secret to Repository**:
    - Go to your repository settings: `https://github.com/dastrobu/mail-mcp/settings/secrets/actions`
    - Click "New repository secret"
-   - Name: `HOMEBREW_TAP_GITHUB_TOKEN`
+   - Name: `HOMEBREW_TAP_TOKEN`
    - Value: Paste your GitHub token
    - Click "Add secret"
 
@@ -126,13 +126,13 @@ mail-mcp --version
 
 1. Check the workflow logs: https://github.com/dastrobu/mail-mcp/actions
 2. Common issues:
-   - Missing `HOMEBREW_TAP_GITHUB_TOKEN` secret
+   - Missing `HOMEBREW_TAP_TOKEN` secret
    - Tests failing
    - Invalid `.goreleaser.yaml` configuration
 
 ### Homebrew formula not updated
 
-1. Verify the `HOMEBREW_TAP_GITHUB_TOKEN` secret is set correctly
+1. Verify the `HOMEBREW_TAP_TOKEN` secret is set correctly
 2. Check that the token has `repo` scope
 3. Verify the `homebrew-tap` repository exists and is accessible
 
@@ -188,7 +188,7 @@ If GitHub Actions is not available, you can release manually:
 ```bash
 # Set GitHub token
 export GITHUB_TOKEN="your-github-token"
-export HOMEBREW_TAP_GITHUB_TOKEN="your-homebrew-token"
+export HOMEBREW_TAP_TOKEN="your-homebrew-token"
 
 # Create release
 goreleaser release --clean
